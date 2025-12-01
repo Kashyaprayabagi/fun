@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Srisht</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0f172a;
+  --bg2:#0b3d91;
+  --accent1:#ffd166;
+  --accent2:#06b6d4;
+  --card:rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 70%);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+.container{
+  width:100%;
+  max-width:980px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(2,6,23,0.6);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:0;
+  align-items:stretch;
+}
+@media (max-width:880px){
+  .container{grid-template-columns:1fr; padding-bottom:0}
+}
+.left{
+  padding:48px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo{
+  width:54px;
+  height:54px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  color:#07203b;
+  font-family:Playfair Display, serif;
+  font-size:20px;
+  box-shadow:0 6px 18px rgba(2,6,23,0.5);
+}
+.title{
+  font-family:Playfair Display, serif;
+  font-size:40px;
+  line-height:1;
+  letter-spacing:-0.02em;
+  color:#fff;
+}
+.lead{
+  color:rgba(230,238,248,0.85);
+  max-width:60ch;
+  font-size:16px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card);
+  padding:8px 12px;
+  border-radius:999px;
+  font-weight:600;
+  width:max-content;
+}
+.heroLine{
+  margin-top:10px;
+  font-size:52px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.06);
+  background:linear-gradient(90deg,var(--accent1),#fff 50%,var(--accent2));
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+.cta{
+  margin-top:18px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.button{
+  padding:12px 18px;
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent1));
+  color:#07203b;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(8,12,30,0.45);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.button:active{transform:translateY(1px)}
+.secondary{
+  padding:10px 14px;
+  border-radius:10px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:rgba(230,238,248,0.95);
+  cursor:pointer;
+}
+.meta{
+  margin-top:6px;
+  color:rgba(230,238,248,0.6);
+  font-size:13px;
+}
+.right{
+  padding:30px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:18px;
+}
+.card{
+  width:100%;
+  max-width:320px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.02), 0 8px 24px rgba(2,6,23,0.4);
+  text-align:center;
+}
+.big{
+  font-size:28px;
+  font-weight:800;
+  color:#fff;
+  font-family:Playfair Display, serif;
+}
+.small{
+  color:rgba(230,238,248,0.75);
+  margin-top:8px;
+  font-size:14px;
+}
+.underline{
+  display:inline-block;
+  margin-top:12px;
+  height:6px;
+  width:160px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  animation:slide 3s infinite linear;
+  transform-origin:left center;
+}
+@keyframes slide{
+  0%{transform:translateX(-10%)}
+ 50%{transform:translateX(10%)}
+ 100%{transform:translateX(-10%)}
+}
+.footer{
+  margin-top:18px;
+  font-size:13px;
+  color:rgba(230,238,248,0.55);
+}
+.centerBig{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+}
+</style>
+</head>
+<body>
+<div class="container" role="main">
+  <div class="left">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <div class="badge">Fun Project</div>
+        <div class="title">Srisht Lab</div>
+      </div>
+    </div>
+    <div class="heroLine">srisht is the best</div>
+    <div class="lead">A minimal, elegant page to show off a message. Use this as a starting point to learn hosting, networking, and deployment on VMs.</div>
+    <div class="cta">
+      <button class="button" id="download">Download</button>
+      <button class="secondary" id="viewsource">View Source</button>
+    </div>
+    <div class="meta">Responsive, animated, and simple — drop this file into /var/www/html or serve with any static server.</div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <div class="big">srisht is the best</div>
+      <div class="small">Made for a quick VM hosting demo</div>
+      <div class="underline" aria-hidden="true"></div>
+      <div class="footer">Share the URL with a friend to test public access</div>
+    </div>
+    <div class="centerBig">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="url(#g)"/>
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+      </svg>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('viewsource').addEventListener('click',function(){navigator.clipboard.writeText(location.href).then(()=>{alert('Page URL copied to clipboard')}).catch(()=>{alert('Unable to copy')})})
+document.getElementById('download').addEventListener('click',function(){
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='index.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
